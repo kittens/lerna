@@ -25,6 +25,7 @@ export { hasNpmVersion } from "./lib/has-npm-version";
 export { formatJSON, listableFormatProjects } from "./lib/listable-format-projects";
 export { multimatch } from "./lib/multimatch";
 export { ListableOptions, listableOptions } from "./lib/listable-options";
+export { getSavePrefix } from "./lib/save-prefix";
 export { slash } from "./lib/slash";
 export { logPacked } from "./lib/log-packed";
 export { Conf } from "./lib/npm-conf/conf";

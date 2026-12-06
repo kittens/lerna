@@ -989,6 +989,9 @@
             "exact": {
               "$ref": "#/$defs/commandOptions/shared/exact"
             },
+            "savePrefix": {
+              "$ref": "#/$defs/commandOptions/shared/savePrefix"
+            },
             "forcePublish": {
               "$ref": "#/$defs/commandOptions/shared/forcePublish"
             },
@@ -1380,6 +1383,9 @@
     },
     "exact": {
       "$ref": "#/$defs/commandOptions/shared/exact"
+    },
+    "savePrefix": {
+      "$ref": "#/$defs/commandOptions/shared/savePrefix"
     },
     "ignorePrepublish": {
       "$ref": "#/$defs/commandOptions/shared/ignorePrepublish"
@@ -1848,6 +1854,11 @@
         "exact": {
           "type": "boolean",
           "description": "During `lerna add`, save the exact version of the newly added package. During `lerna version`, specify cross-dependency version numbers exactly rather than with a caret (^)."
+        },
+        "savePrefix": {
+          "type": "string",
+          "enum": ["^", "~", ""],
+          "description": "During `lerna version` and `lerna publish`, the prefix for updated cross-dependency version numbers: \"^\" (default), \"~\" or \"\" (exact). Ignored when `exact` is true."
         },
         "ignorePrepublish": {
           "type": "boolean",

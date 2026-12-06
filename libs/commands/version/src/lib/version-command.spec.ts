@@ -589,6 +589,64 @@ Changes:
     });
   });
 
+  describe("--save-prefix", () => {
+    it("updates matching local dependencies of published packages with the given prefix", async () => {
+      const testDir = await initFixture("normal");
+      await lernaVersion(testDir)("--save-prefix", "~");
+
+      expect(writePackage.updatedManifest("package-2").dependencies).toMatchObject({
+        "package-1": "~1.0.1",
+      });
+      expect(writePackage.updatedManifest("package-3").devDependencies).toMatchObject({
+        "package-2": "~1.0.1",
+      });
+      expect(writePackage.updatedManifest("package-5").optionalDependencies).toMatchObject({
+        "package-3": "~1.0.1",
+      });
+    });
+
+    it("writes exact versions with an empty prefix", async () => {
+      const testDir = await initFixture("normal");
+      await lernaVersion(testDir)("--save-prefix", "");
+
+      expect(writePackage.updatedManifest("package-2").dependencies).toMatchObject({
+        "package-1": "1.0.1",
+      });
+    });
+
+    it("consumes configuration from lerna.json", async () => {
+      const testDir = await initFixture("normal");
+      updateLernaConfig(testDir, {
+        command: {
+          version: {
+            savePrefix: "~",
+          },
+        },
+      });
+      await lernaVersion(testDir)();
+
+      expect(writePackage.updatedManifest("package-2").dependencies).toMatchObject({
+        "package-1": "~1.0.1",
+      });
+    });
+
+    it("is overridden by --exact", async () => {
+      const testDir = await initFixture("normal");
+      await lernaVersion(testDir)("--save-prefix", "~", "--exact");
+
+      expect(writePackage.updatedManifest("package-2").dependencies).toMatchObject({
+        "package-1": "1.0.1",
+      });
+    });
+
+    it("throws an error for an unsupported prefix", async () => {
+      const testDir = await initFixture("normal");
+      const command = lernaVersion(testDir)("--save-prefix", ">=");
+
+      await expect(command).rejects.toThrow('Invalid --save-prefix ">=". Use "^", "~" or "" (exact).');
+    });
+  });
+
   describe("--git-remote", () => {
     it("pushes tags to specified remote", async () => {
       const testDir = await initFixture("normal");

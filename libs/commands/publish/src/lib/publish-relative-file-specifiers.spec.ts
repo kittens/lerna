@@ -160,4 +160,18 @@ describe("relative 'file:' specifiers", () => {
       "package-6": "6.0.0",
     });
   });
+
+  it("respects --save-prefix", async () => {
+    const cwd = await initFixture("relative-independent");
+
+    await gitTag(cwd, "package-1@1.0.0");
+    await setupChanges(cwd);
+    await lernaPublish(cwd)("patch", "--yes", "--save-prefix", "~");
+
+    // package-4 was updated, but package-6 was not
+    expect(writePackage.updatedManifest("package-5").dependencies).toMatchObject({
+      "package-4": "~4.0.1",
+      "package-6": "~6.0.0",
+    });
+  });
 });
