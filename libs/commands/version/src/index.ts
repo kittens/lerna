@@ -14,6 +14,7 @@ import {
   getPnpmLockfileInstallConfigArgs,
   getPackage,
   getPackagesForOption,
+  getSavePrefix,
   output,
   Package,
   PreInitializedProjectData,
@@ -78,6 +79,7 @@ interface VersionCommandConfigOptions extends CommandConfigOptions {
   createRelease?: ReleaseClientType;
   changelog?: boolean;
   exact?: boolean;
+  savePrefix?: string;
   conventionalPrerelease?: string;
   conventionalGraduate?: string;
   forceConventionalGraduate?: boolean;
@@ -210,8 +212,7 @@ export class VersionCommand extends Command {
       overrideMessage,
     };
 
-    // https://docs.npmjs.com/misc/config#save-prefix
-    this.savePrefix = this.options.exact ? "" : "^";
+    this.savePrefix = getSavePrefix(this.options);
   }
 
   override async initialize() {

@@ -9,6 +9,7 @@ import {
   describeRef,
   getOneTimePassword,
   getPackage,
+  getSavePrefix,
   logPacked,
   npmConf,
   npmDistTag,
@@ -61,6 +62,7 @@ export function factory(argv: Arguments<PublishCommandConfigOptions>) {
 interface PublishCommandConfigOptions extends CommandConfigOptions {
   bump?: string;
   exact?: boolean;
+  savePrefix?: string;
   gitHead?: string;
   gitReset?: boolean;
   tagVersionPrefix?: string;
@@ -137,6 +139,7 @@ export class PublishCommand extends Command {
     const {
       // prettier-ignore
       exact,
+      savePrefix,
       gitHead,
       gitReset,
       tagVersionPrefix = "v",
@@ -147,8 +150,7 @@ export class PublishCommand extends Command {
       throw new ValidationError("EGITHEAD", "--git-head is only allowed with 'from-package' positional");
     }
 
-    // https://docs.npmjs.com/misc/config#save-prefix
-    this.savePrefix = exact ? "" : "^";
+    this.savePrefix = getSavePrefix({ exact, savePrefix });
 
     // https://docs.npmjs.com/misc/config#tag-version-prefix
     this.tagPrefix = tagVersionPrefix;

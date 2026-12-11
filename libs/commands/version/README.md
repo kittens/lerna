@@ -80,6 +80,7 @@ Running `lerna version --conventional-commits` without the above flags will rele
     - [`--preid`](#--preid)
     - [`--premajor-version-bump`](#--premajor-version-bump)
     - [`--run-scripts-on-lockfile-update`](#--run-scripts-on-lockfile-update)
+    - [`--save-prefix <prefix>`](#--save-prefix-prefix)
     - [`--signoff-git-commit`](#--signoff-git-commit)
     - [`--sign-git-commit`](#--sign-git-commit)
     - [`--sign-git-tag`](#--sign-git-tag)
@@ -327,6 +328,7 @@ lerna version --exact
 ```
 
 When run with this flag, `lerna version` will specify updated dependencies in updated packages exactly (with no punctuation), instead of as semver compatible (with a `^`).
+It takes precedence over [`--save-prefix`](#--save-prefix-prefix).
 
 For more information, see the package.json [dependencies](https://docs.npmjs.com/files/package.json#dependencies) documentation.
 
@@ -609,6 +611,30 @@ lerna version --conventional-commits --premajor-version-bump force-patch
 
 By default, `lerna version` skips any lifecycle script when syncing the package-lock file after the version bump.
 With this option it will run `prepare`, `postinstall`, etc.
+
+### `--save-prefix <prefix>`
+
+```sh
+lerna version --save-prefix "~"
+```
+
+Sets the range prefix that `lerna version` writes in front of updated dependency versions in updated packages.
+Accepted values are `^` (the default), `~` and `""` (exact, the same as [`--exact`](#--exact)).
+Quote `~` so that your shell does not expand it to your home directory.
+
+It is easiest to configure in `lerna.json`:
+
+```json
+{
+  "command": {
+    "version": {
+      "savePrefix": "~"
+    }
+  }
+}
+```
+
+If `--exact` is also set, it takes precedence and the versions are written without a prefix.
 
 ### `--signoff-git-commit`
 
